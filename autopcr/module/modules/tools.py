@@ -1755,8 +1755,10 @@ class ArenaInfo(Module):
                 if info.rank > 51:
                     break
                 user_name = await self.get_user_info(client, info.viewer_id)
+                avatar = f"-{db.get_unit_name(avatar_id)}" if avatar_id else ""
+                avatar = f"[{db.get_unit_name(avatar_id)}]" if avatar_id else ""
                 you = " <--- 你" if info.viewer_id == client.data.uid else ""
-                self._log(f"{info.rank:02}: {user_name}{you}\n bd{info.viewer_id}")
+                self._log(f"{info.rank:02}: ({info.viewer_id}){user_name}{avatar}{you}")
 
 @booltype("jjc_info_cache", "使用缓存信息", True)
 @description('jjc前51名')
